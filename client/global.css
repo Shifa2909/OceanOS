@@ -1,0 +1,215 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Literata:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* Professional Government Theme */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 213 94% 68%;   /* government blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 215 25% 27%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 14% 65%;
+
+    --accent: 197 71% 73%;   /* professional accent */
+    --accent-foreground: 215 25% 27%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 15% 91%;
+    --input: 214 15% 91%;
+    --ring: 213 94% 68%;
+
+    --radius: 0.375rem;
+
+    --sidebar-background: 200 35% 96%;
+    --sidebar-foreground: 215 35% 15%;
+    --sidebar-primary: 200 80% 35%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 190 30% 90%;
+    --sidebar-accent-foreground: 215 30% 20%;
+    --sidebar-border: 200 15% 80%;
+    --sidebar-ring: 200 80% 35%;
+  }
+
+  .dark {
+    --background: 215 35% 12%;
+    --foreground: 200 30% 96%;
+
+    --card: 215 35% 14%;
+    --card-foreground: 200 30% 96%;
+
+    --popover: 215 35% 14%;
+    --popover-foreground: 200 30% 96%;
+
+    --primary: 200 80% 55%;
+    --primary-foreground: 215 35% 12%;
+
+    --secondary: 215 20% 18%;
+    --secondary-foreground: 200 30% 96%;
+
+    --muted: 215 20% 18%;
+    --muted-foreground: 200 20% 70%;
+
+    --accent: 170 45% 45%;
+    --accent-foreground: 215 35% 12%;
+
+    --destructive: 4 70% 40%;
+    --destructive-foreground: 200 30% 96%;
+
+    --border: 215 20% 22%;
+    --input: 215 20% 22%;
+    --ring: 200 80% 55%;
+
+    --sidebar-background: 215 20% 12%;
+    --sidebar-foreground: 200 30% 96%;
+    --sidebar-primary: 200 80% 55%;
+    --sidebar-primary-foreground: 215 35% 12%;
+    --sidebar-accent: 215 20% 18%;
+    --sidebar-accent-foreground: 200 30% 96%;
+    --sidebar-border: 215 20% 18%;
+    --sidebar-ring: 200 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Professional Government Button Variants */
+  .btn-gov {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded shadow hover:shadow-md transition-all duration-200 focus:ring-2 focus:ring-blue-500 focus:ring-offset-1;
+  }
+  
+  .btn-gov-secondary {
+    @apply bg-gray-600 hover:bg-gray-700 text-white font-medium px-6 py-2.5 rounded shadow hover:shadow-md transition-all duration-200;
+  }
+
+  .btn-gov-outline {
+    @apply border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium px-6 py-2.5 rounded transition-all duration-200;
+  }
+  
+  /* Professional Card Styles */
+  .card-gov {
+    @apply bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .card-gov-elevated {
+    @apply bg-white border border-gray-200 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200;
+  }
+  
+  /* Professional Government Backgrounds */
+  .bg-gov-primary {
+    background: linear-gradient(135deg, hsl(213 94% 68%) 0%, hsl(213 94% 45%) 100%);
+  }
+  
+  .bg-gov-light {
+    background: linear-gradient(135deg, hsl(210 20% 98%) 0%, hsl(210 20% 96%) 100%);
+  }
+  
+  /* Professional Typography */
+  .heading-gov {
+    @apply text-3xl md:text-4xl font-bold text-gray-900 leading-tight;
+  }
+  
+  .subheading-gov {
+    @apply text-xl md:text-2xl font-semibold text-gray-700 leading-relaxed;
+  }
+  
+  .text-gov {
+    @apply text-gray-600 leading-relaxed;
+  }
+  
+  /* Professional Form Elements */
+  .input-gov {
+    @apply w-full px-4 py-3 rounded border border-gray-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 placeholder:text-gray-400;
+  }
+  
+  /* Professional Navigation */
+  .nav-gov {
+    @apply bg-white border-b border-gray-200 shadow-sm;
+  }
+  
+  .nav-link-gov {
+    @apply px-4 py-2 rounded text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-all duration-200 font-medium;
+  }
+  
+  /* Professional Loading States */
+  .loading-gov {
+    @apply animate-pulse bg-gray-200;
+  }
+  
+  /* Professional Utilities */
+  .container-gov {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl;
+  }
+  
+  .section-padding {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+  
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+  
+  /* Professional Status Indicators */
+  .status-success {
+    @apply bg-green-50 text-green-700 border border-green-200 rounded px-3 py-1 text-sm font-medium;
+  }
+  
+  .status-pending {
+    @apply bg-yellow-50 text-yellow-700 border border-yellow-200 rounded px-3 py-1 text-sm font-medium;
+  }
+  
+  .status-error {
+    @apply bg-red-50 text-red-700 border border-red-200 rounded px-3 py-1 text-sm font-medium;
+  }
+}
+
+/* Smooth scrolling for better UX */
+@media (prefers-reduced-motion: reduce) {
+  .wave-animation,
+  .float-animation {
+    animation: none;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
